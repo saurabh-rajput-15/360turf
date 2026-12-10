@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Arcade – Turf, courts and gear</title>
+<meta name="claude:search" content="Demo website for The Arcade, a sports venue with a turf, badminton hall, pickleball court and bowling machine. Landing page plus a booking flow: pick a facility, a day, an entry and end time, hold the slot, pay with a mock gateway. Cream and saturated colour card look, with a small admin view.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--canvas:#fffaf0;--soft:#faf5e8;--card:#f5f0e0;--strong:#ebe6d6;--ink:#0a0a0a;--body:#3a3a3a;--mute:#6a6a6a;--hair:#e5e5e5;
+--pink:#ff4d8b;--teal:#1a3a3a;--lav:#b8a4ed;--peach:#ffb084;--ochre:#e8b94a;--mint:#a4d4c5;--err:#ef4444;--ok:#22c55e}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--canvas);color:var(--body);font:400 16px/1.55 Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Inter,sans-serif;font-weight:500;color:var(--ink);margin:0}
+h1{font-size:clamp(40px,8vw,72px);line-height:1;letter-spacing:-.04em}
+h2{font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.035em}
+h3{font-size:24px;line-height:1.15;letter-spacing:-.02em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.band{padding:clamp(48px,8vw,96px) 0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--canvas);border-bottom:1px solid var(--hair)}
+nav .wrap{display:flex;align-items:center;gap:8px;height:64px}
+.logo{font-weight:600;font-size:20px;letter-spacing:-.03em;color:var(--ink);margin-right:auto;cursor:pointer;background:none;border:0;padding:0}
+.logo i{display:inline-block;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffd0b0,var(--pink));vertical-align:-3px;margin-right:6px}
+button{font:600 14px/1 Inter,sans-serif;cursor:pointer;border-radius:12px;border:1px solid var(--hair);background:var(--canvas);color:var(--ink);padding:0 16px;height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button.link{border:0;background:none;padding:0 10px;font-weight:500}
+button.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.wht{background:#fff;color:var(--ink);border-color:#fff}
+button:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:640px){nav .hide{display:none}}
+.hero{display:grid;grid-template-columns:7fr 5fr;gap:32px;align-items:center}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
+.hero p{font-size:18px;max-width:46ch;margin:20px 0 28px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.art{background:var(--soft);border-radius:24px;aspect-ratio:1/1;position:relative;overflow:hidden}
+.art b{position:absolute;display:block}
+.m1{left:-5%;bottom:-2%;width:70%;height:62%;background:radial-gradient(circle at 40% 30%,#2f5c5c,var(--teal));clip-path:polygon(0 100%,45% 0,100% 100%)}
+.m2{right:-8%;bottom:-2%;width:64%;height:48%;background:radial-gradient(circle at 40% 30%,#d6c9f7,var(--lav));clip-path:polygon(0 100%,55% 0,100% 100%)}
+.ball{left:52%;top:14%;width:34%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#ffe0c8,var(--peach) 55%,#e58a58);box-shadow:inset -8px -10px 18px rgba(0,0,0,.12)}
+.sun{left:10%;top:12%;width:18%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff0b8,var(--ochre));box-shadow:inset -5px -6px 10px rgba(0,0,0,.12)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:32px}
+.fc{border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:12px;min-height:280px;text-align:left;height:auto;font-weight:400;font-size:16px;line-height:1.5;border:0;cursor:pointer}
+.fc h3{color:inherit}
+.fc .pr{margin-top:auto;font-size:14px;font-weight:600}
+.c-turf{background:var(--teal);color:#fff}.c-badm{background:var(--pink);color:#fff}.c-pick{background:var(--lav);color:var(--ink)}.c-bowl{background:var(--peach);color:var(--ink)}
+.fc.sel{outline:4px solid var(--ink);outline-offset:3px}
+.step{display:flex;gap:10px;align-items:center;margin:36px 0 12px}
+.step span{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:600}
+.step h3{font-size:22px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.chip{flex:0 0 auto;height:auto;padding:10px 16px;border-radius:9999px;background:var(--card);border-color:var(--card);font-weight:500;text-align:center;line-height:1.25}
+.chip small{display:block;font-size:12px;opacity:.7}
+.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.slot{height:auto;padding:12px 6px;background:#fff;border-radius:12px;line-height:1.3;text-align:center;font-weight:600}
+.slot small{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.slot.pk{border-color:var(--ochre);box-shadow:inset 0 0 0 1px var(--ochre)}
+.slot.on{background:var(--ink);color:#fff;border-color:var(--ink)}.slot.on small{color:#ddd}
+.slot.x{background:var(--strong);color:var(--mute);text-decoration:line-through;border-color:var(--strong)}
+.slot.bl{background:repeating-linear-gradient(45deg,var(--strong) 0 6px,var(--card) 6px 12px);color:var(--mute);text-decoration:none}
+.slot.mi{background:var(--ochre);border-color:var(--ochre)}
+.slot.rng{background:var(--mint);border-color:var(--mint)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.bar{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));margin-top:28px;background:var(--ink);color:#fff;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.bar b{font-weight:600}
+.panel{background:var(--card);border-radius:16px;padding:24px;margin-top:16px}
+.panel.w{background:var(--canvas);border:1px solid var(--hair)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}
+.cta{background:var(--soft);border-radius:24px;padding:clamp(32px,6vw,80px);display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+footer{background:var(--soft);padding:48px 0 32px;font-size:14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px}
+.cols b{color:var(--ink);display:block;margin-bottom:6px}
+.sheet{position:fixed;inset:0;background:rgba(10,10,10,.5);display:flex;align-items:flex-end;justify-content:center;z-index:30}
+.box{background:var(--canvas);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto}
+select{font:400 16px Inter,sans-serif;width:100%;height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--hair);background:var(--canvas);color:var(--ink);margin:6px 0 10px}
+.c-ochre{background:var(--ochre);color:var(--ink)}
+input{font:400 16px Inter,sans-serif;width:100%;height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--hair);background:var(--canvas);color:var(--ink);margin:6px 0 10px}
+input:focus{border-color:var(--ink)}
+.timer{font-size:36px;font-weight:500;letter-spacing:-.04em;color:var(--pink)}
+.tag{display:inline-block;padding:3px 10px;border-radius:9999px;background:var(--mint);font-size:13px;font-weight:500;color:var(--ink)}
+.tag.c{background:var(--strong);color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.stat{padding:14px;border-radius:16px;background:var(--card);font-size:13px}.stat b{display:block;font-size:26px;letter-spacing:-.03em;color:var(--ink);font-weight:500}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{padding:8px 6px;border-bottom:1px solid var(--hair);text-align:left;font-size:14px}
+.err{color:var(--err)}.muted{color:var(--mute)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;z-index:40;max-width:90vw}
+.badge{display:inline-block;padding:6px 14px;border-radius:9999px;background:var(--mint);color:var(--ink);font-size:13px;font-weight:500}
+.facts{display:flex;gap:28px;margin-top:32px;flex-wrap:wrap}.facts div{font-size:13px;color:var(--mute)}.facts b{display:block;font-size:26px;font-weight:500;letter-spacing:-.03em;color:var(--ink)}
+.fl{position:absolute;padding:8px 14px;border-radius:9999px;border:1px solid var(--hair);background:#fff;font-size:13px;font-weight:600;color:var(--ink)}
+.em{font-size:40px;line-height:1}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:14px}
+.qk{height:auto;padding:14px;text-align:left;background:var(--card);border-color:var(--card);border-radius:16px;display:flex;flex-direction:column;gap:2px;font-weight:400}
+.qk b{font-weight:600;color:var(--ink)}.qk small{color:var(--mute);font-size:13px}
+.pl{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(128,128,128,.25)}
+.pl:last-child{border:0}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><button class="logo" data-go="land"><i></i>The Arcade</button>
+<button class="link hide" data-go="land">Home</button><button class="link hide" data-go="academy">Academy</button><button class="link" data-go="my">My bookings</button><button class="link hide" data-go="admin">Admin</button><button class="pri" data-go="book">Book now</button></div></nav>
+<div id="app"></div><div id="modal"></div>
+<script>
+const F={
+ turf:{n:"360 Cricket Turf",s:360,e:1380,len:60,off:800,peak:1400,d:"Floodlit 5-a-side and box cricket pitch. Slots by the hour, open till 11 PM.",u:"hour"},
+ badm:{n:"Badminton Hall",s:360,e:1320,len:60,off:300,peak:450,d:"Indoor wooden courts. Rackets and shuttles available at the desk.",u:"hour"},
+ pick:{n:"Pickleball Court",s:360,e:1320,len:60,off:400,peak:600,d:"Paddle court for doubles and beginners. Paddles on rent.",u:"hour"},
+ bowl:{n:"Bowling Machine",s:960,e:1320,len:30,off:500,peak:700,d:"Cricket bowling machine in 30-minute nets, evenings only.",u:"30 min"}
+};
+const S={fac:null,day:0,start:null,end:null,view:"land",hold:null,bookings:[],enrol:[],att:{},blocks:{},user:null,act:"block"};
+try{const j=localStorage.getItem("arcade");if(j){const o=JSON.parse(j);S.bookings=o.b||[];S.enrol=o.e||[];S.att=o.a||{};S.blocks=o.k||{};S.user=o.u||null}}catch(e){}
+const save=()=>{try{localStorage.setItem("arcade",JSON.stringify({e:S.enrol,a:S.att,b:S.bookings,k:S.blocks,u:S.user}))}catch(e){}};
+const $=s=>document.querySelector(s);
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const days=[...Array(9)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return d});
+const dl=(d,i)=>i==0?"Today":i==1?"Tomorrow":d.toLocaleDateString("en-IN",{weekday:"short"});
+const tm=m=>{const h=Math.floor(m/60),a=h>=12?"PM":"AM";return((h+11)%12+1)+":"+String(m%60).padStart(2,"0")+" "+a};
+const inr=n=>"₹"+n.toLocaleString("en-IN");
+const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
+const slots=k=>{const f=F[k],a=[];for(let m=f.s;m+f.len<=f.e;m+=f.len)a.push(m);return a};
+const price=(k,d,m)=>{const f=F[k],w=d.getDay()%6==0;return(w||(m>=1020&&m<1320))?f.peak:f.off};
+const pk=(k,d,m)=>price(k,d,m)==F[k].peak;
+function status(k,d,m){
+  const key=k+"|"+iso(d)+"|"+m,now=new Date();
+  if(S.bookings.some(b=>b.st=="confirmed"&&b.keys.includes(key)))return"mi";
+  if(S.blocks[key])return"bl";
+  if(S.hold&&S.hold.keys.includes(key))return"x";
+  if(iso(d)==iso(now)&&m<=now.getHours()*60+now.getMinutes())return"x";
+  if(k=="turf"&&d.getDay()%6!=0&&m>=960&&m<1020)return"bl";
+  if(hash(key)%100<30)return"x";
+  return"free";
+}
+function ends(){ // end-time options for chosen entry time
+  const k=S.fac,d=days[S.day],f=F[k],o=[];let sum=0;
+  for(let n=0;n<8;n++){const m=S.start+n*f.len;if(!slots(k).includes(m)||status(k,d,m)!="free")break;sum+=price(k,d,m);o.push({e:m+f.len,n:n+1,p:sum})}
+  return o;
+}
+function render(){
+  $("#app").innerHTML=S.view=="land"?land():S.view=="book"?book():S.view=="my"?mine():S.view=="academy"?academy():admin();
+  if(S._v!=S.view){window.scrollTo(0,0);S._v=S.view}
+}
+function land(){
+  const em={turf:"🏏",badm:"🏸",pick:"🏓",bowl:"🎯"},ks=Object.keys(F);
+  const cards=Object.entries(F).map(([k,f])=>`<button class="fc c-${k}" data-pick="${k}"><span class="em">${em[k]}</span><h3>${f.n}</h3><span>${f.d}</span><span class="pr">From ${inr(f.off)} per ${f.u} · Book this</span></button>`).join("");
+  const q=[];for(const i of [0,1]){ks.forEach(k=>{const m=slots(k).find(m=>status(k,days[i],m)=="free");if(m!=null)q.push({k,m,i})});if(q.length>=3)break}
+  const strip=q.slice(0,4).map(x=>`<button class="qk" data-quick="${x.k}|${x.m}|${x.i}"><b>${F[x.k].n}</b><span>${dl(days[x.i],x.i)} · ${tm(x.m)}</span><small>${inr(price(x.k,days[x.i],x.m))} · Free</small></button>`).join("");
+  const pl=t=>ks.map(k=>`<div class="pl"><span>${F[k].n}</span><b>${inr(F[k][t])}</b></div>`).join("");
+  return`<section class="band wrap hero"><div><span class="badge">Open daily · 6 AM to 11 PM</span><h1 style="margin-top:16px">Play more.<br>Book in two minutes.</h1><p>The Arcade is your neighbourhood turf, courts and bowling nets. See live slots, hold one for ten minutes, pay online and walk in.</p><div class="row"><button class="pri" data-go="book">Book a slot</button><button data-go="my">My bookings</button></div>
+  <div class="facts"><div><b>4</b>facilities</div><div><b>${inr(300)}</b>starting price</div><div><b>10 min</b>slot hold</div></div></div>
+  <div class="art" aria-hidden="true"><b class="sun"></b><b class="ball"></b><b class="m2"></b><b class="m1"></b><span class="fl" style="left:6%;bottom:10%;background:var(--pink);color:#fff;border-color:var(--pink)">Today 7:00 PM · Free</span><span class="fl" style="right:6%;top:6%;background:var(--ochre);border-color:var(--ochre)">Peak 5–10 PM</span></div></section>
+  <section class="wrap" style="padding-bottom:clamp(40px,6vw,72px)"><div class="panel w" style="margin:0"><div class="row" style="justify-content:space-between;align-items:baseline"><h3>Open right now</h3><span class="muted" style="font-size:14px">Next free slot, tap to book</span></div><div class="strip">${strip}</div></div></section>
+  <section class="band wrap" style="padding-top:0"><h2>Pick your game</h2><div class="cards">${cards}</div></section>
+  <section class="band wrap" style="padding-top:0"><h2>Simple, per-hour pricing</h2><div class="how"><div class="panel w" style="margin:0;padding:32px;border-radius:16px"><h3>Off-peak</h3><p class="muted" style="margin:4px 0 12px">Weekdays before 5 PM</p>${pl("off")}</div><div class="panel" style="margin:0;padding:32px;border-radius:16px;background:var(--teal);color:#fff"><h3 style="color:#fff">Peak</h3><p style="margin:4px 0 12px;opacity:.75">Weekends and weekdays 5–10 PM</p>${pl("peak")}</div></div></section>
+  <section class="wrap" style="padding-bottom:clamp(48px,8vw,96px)"><div class="cta" style="background:var(--ochre);color:var(--ink)"><h2>Healthy Sports Academy</h2><p style="margin:0;max-width:52ch">Coaching for kids and adults in basketball, football, cricket, skating and badminton. Monthly batches with attendance and fee receipts online.</p><div class="row"><button class="pri" data-go="academy">Enrol a child</button></div></div></section>
+  <section class="band wrap" style="padding-top:0"><h2>How booking works</h2><div class="how">
+  <div class="panel"><h3>1. Choose</h3><p>Pick a facility, a day, then your entry and end time. Free slots update live.</p></div>
+  <div class="panel"><h3>2. Hold</h3><p>Log in with an OTP. Your slot is held for 10 minutes while you pay, so nobody else can take it.</p></div>
+  <div class="panel"><h3>3. Play</h3><p>Pay by UPI or card. You get a confirmation message and a booking ID for the desk.</p></div></div></section>
+  <section class="wrap" style="padding-bottom:64px"><div class="cta"><h2>Turn your free evening into a game.</h2><button class="pri" data-go="book">Book a slot</button></div></section>
+  <footer><div class="wrap"><div class="cols"><div><b>The Arcade</b>360 Cricket Turf and Healthy Sports Academy</div><div><b>Play</b>Turf<br>Badminton<br>Pickleball<br>Bowling machine</div><div><b>Academy</b>Basketball<br>Football<br>Cricket<br>Skating</div><div><b>Help</b>WhatsApp us<br>Cancellation rules</div></div><p class="muted" style="margin:28px 0 0">Demo build. Payments and messages are simulated.</p></div></footer>`;
+}
+function book(){
+  const d=days[S.day],f=S.fac&&F[S.fac];
+  let h=`<div class="wrap" style="padding-bottom:40px"><div class="step"><span>1</span><h3>Choose a facility</h3></div><div class="cards" style="margin-top:0">${Object.entries(F).map(([k,x])=>`<button class="fc c-${k} ${k==S.fac?"sel":""}" style="min-height:150px;padding:20px" data-pick="${k}"><h3>${x.n}</h3><span class="pr" style="margin-top:0">${inr(x.off)}–${inr(x.peak)} per ${x.u}</span></button>`).join("")}</div>`;
+  if(!S.fac)return h+`<p class="note">Select a facility to see dates and times.</p></div>`;
+  h+=`<div class="step"><span>2</span><h3>Choose a day</h3></div><div class="chips">${days.map((x,i)=>`<button class="chip ${i==S.day?"on":""}" data-day="${i}">${dl(x,i)}<small>${x.getDate()} ${x.toLocaleDateString("en-IN",{month:"short"})}</small></button>`).join("")}</div>`;
+  h+=`<div class="step"><span>3</span><h3>Entry time</h3></div><div class="grid">${slots(S.fac).map(m=>{const st=status(S.fac,d,m),ok=st=="free",on=S.start!=null&&m>=S.start&&S.end!=null&&m<S.end,s0=m==S.start;
+   return`<button class="slot ${ok&&pk(S.fac,d,m)?"pk":""} ${ok?"":st} ${s0?"on":on?"rng":""}" data-start="${m}" ${ok?"":"disabled"}>${tm(m)}<small>${ok?inr(price(S.fac,d,m)):st=="mi"?"Booked":st=="bl"?"Closed":"Taken"}</small></button>`}).join("")}</div><p class="note">Yellow outline is the peak rate. Hatched slots are closed for academy batches or maintenance.</p>`;
+  if(S.end!=null){const x=ends().find(z=>z.e==S.end);
+   h+=`<div class="bar"><div><b>${f.n}</b> · ${dl(d,S.day)}, ${tm(S.start)} to ${tm(S.end)}<br><span style="opacity:.75">${inr(x.p)} total</span></div><button class="wht" data-hold="1">Hold slot and pay</button></div>`}
+  return h+`</div>`;
+}
+const keysOf=(k,ds,s,e)=>{const a=[];for(let m=s;m<e;m+=F[k].len)a.push(k+"|"+ds+"|"+m);return a};
+function refund(b){const [k,ds,m]=b.key.split("|"),t=new Date(ds+"T00:00:00");t.setMinutes(+m);const h=(t-new Date())/36e5;return h>=24?100:h>=6?50:0}
+const A=[
+{k:"bask",n:"Basketball",c:"c-badm",age:[8,16],fee:1800,b:[["Mon, Wed, Fri","5:00–6:30 PM"],["Sat, Sun","7:00–8:30 AM"]]},
+{k:"foot",n:"Football",c:"c-turf",age:[6,17],fee:1500,b:[["Tue, Thu, Sat","5:00–6:30 PM"],["Sat, Sun","6:30–8:00 AM"]]},
+{k:"cric",n:"Cricket",c:"c-pick",age:[8,18],fee:2000,b:[["Mon to Fri","4:30–6:00 PM"],["Sat, Sun","7:00–9:00 AM"]]},
+{k:"skat",n:"Skating",c:"c-bowl",age:[5,14],fee:1200,b:[["Mon, Wed, Fri","6:00–7:00 PM"]]},
+{k:"badm",n:"Badminton",c:"c-ochre",age:[7,40],fee:1600,b:[["Tue, Thu","6:30–8:00 PM"],["Sat","5:00–7:00 PM"]]}];
+const seats=(k,i)=>20-(6+hash(k+i)%8)-S.enrol.filter(e=>e.k==k&&e.bi==i).length;
+function academy(){
+  return`<div class="wrap" style="padding:32px 20px 64px"><h2>Healthy Sports Academy</h2><p style="max-width:56ch">Pick a sport and a batch, enter the student’s details and pay the first month online. Coaches mark attendance from the admin panel.</p>
+  <div class="cards">${A.map(a=>`<div class="fc ${a.c}" style="min-height:0;cursor:default"><h3>${a.n}</h3><span>Ages ${a.age[0]} to ${a.age[1]} · ${inr(a.fee)} per month</span>${a.b.map((x,i)=>`<button class="wht" style="height:auto;padding:12px;text-align:left;line-height:1.35;font-weight:500" data-enrol="${a.k}|${i}"><b>${x[0]}</b> · ${x[1]}<br><small>${seats(a.k,i)} seats left · Enrol</small></button>`).join("")}</div>`).join("")}</div><p class="note">Fees, batches and age groups are sample data.</p></div>`;
+}
+function enrolModal(k,i){
+  const a=A.find(x=>x.k==k),b=a.b[i];
+  open(`<h2 style="font-size:30px">Enrol in ${a.n}</h2><p class="muted">${b[0]} · ${b[1]} · ages ${a.age[0]} to ${a.age[1]}</p>
+  <label>Student name<input id="cn" placeholder="Full name"></label><label>Age<input id="ca" inputmode="numeric" maxlength="2" placeholder="Age"></label><label>Guardian phone<input id="cp" inputmode="numeric" maxlength="10" value="${S.user||""}" placeholder="10-digit mobile"></label>
+  <label>Plan<select id="pl"><option value="monthly">Monthly · ${inr(a.fee)}</option><option value="quarterly">Quarterly · ${inr(Math.round(a.fee*3*.95))} (5% off)</option></select></label>
+  <p class="err" id="e"></p><button class="pri" id="go" style="width:100%">Pay first fee</button><p><button id="x" style="width:100%">Cancel</button></p>`);
+  const due=()=>$("#pl").value=="monthly"?a.fee:Math.round(a.fee*3*.95);
+  const upd=()=>$("#go").textContent="Pay "+inr(due());upd();$("#pl").onchange=upd;$("#x").onclick=close;
+  $("#go").onclick=()=>{const n=$("#cn").value.trim(),g=+$("#ca").value,ph=$("#cp").value.trim();
+    if(!n){$("#e").textContent="Enter the student’s name.";return}
+    if(!(g>=a.age[0]&&g<=a.age[1])){$("#e").textContent="This batch is for ages "+a.age[0]+" to "+a.age[1]+".";return}
+    if(!/^[6-9]\d{9}$/.test(ph)){$("#e").textContent="Enter a valid 10-digit guardian mobile number.";return}
+    const id="RC"+Math.floor(1000+Math.random()*9000);
+    S.user=ph;S.enrol.push({id,k,bi:i,child:n,age:g,phone:ph,plan:$("#pl").value,paid:due()});save();
+    open(`<h2 style="font-size:30px">Enrolled</h2><p>${n} is in the ${a.n} batch, ${b[0]}, ${b[1]}.<br>Receipt <b style="color:var(--ink)">${id}</b></p><p class="muted">A WhatsApp receipt would go to +91 ${ph}.</p><button class="pri" id="dn" style="width:100%">View my enrolments</button>`);
+    $("#dn").onclick=()=>{close();S.view="my";render()}};
+}
+function mine(){
+  const my=S.bookings.filter(b=>S.user&&b.phone==S.user),en=S.enrol.filter(e=>S.user&&e.phone==S.user);
+  if(!my.length&&!en.length)return`<div class="wrap band"><h2>Nothing here yet</h2><p>Bookings and academy enrolments will appear here.</p><div class="row"><button class="pri" data-go="book">Book a slot</button><button data-go="academy">Join the academy</button></div></div>`;
+  const ac=en.length?`<h3 style="margin-top:32px">Academy</h3>${en.map(e=>{const a=A.find(x=>x.k==e.k),b=a.b[e.bi];return`<div class="panel"><div class="row" style="justify-content:space-between"><h3>${e.child}, ${a.n}</h3><span class="tag">enrolled</span></div><p style="margin:6px 0 0">${b[0]} · ${b[1]}<br><span class="muted">Receipt ${e.id} · paid ${inr(e.paid)} (${e.plan}) · age ${e.age}</span></p></div>`}).join("")}`:"";
+  return`<div class="wrap" style="padding:32px 20px 64px"><h2>My bookings</h2>${my.map(b=>{const [k,ds]=b.key.split("|");return`<div class="panel"><div class="row" style="justify-content:space-between"><h3>${F[k].n}</h3><span class="tag ${b.st=="confirmed"?"":"c"}">${b.st}</span></div><p style="margin:6px 0 12px">${new Date(ds+"T00:00").toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})}, ${tm(b.start)} to ${tm(b.end)}<br><span class="muted">${b.id} · paid ${inr(b.paid)} of ${inr(b.amount)}${b.walk?" · walk-in, cash":""}</span></p>${b.st=="confirmed"?`<button data-cancel="${b.id}">Cancel (${refund(b)}% refund)</button>`:""}</div>`}).join("")}${ac}</div>`;
+}
+function admin(){
+  const c=S.bookings.filter(b=>b.st=="confirmed"),d=days[S.day],k=S.fac||"turf";
+  return`<div class="wrap" style="padding:32px 20px 64px"><h2>Admin</h2><div class="stats" style="margin-top:16px"><div class="stat">Bookings<b>${c.length}</b></div><div class="stat">Slot revenue<b>${inr(c.reduce((a,b)=>a+b.paid,0))}</b></div><div class="stat">Academy fees<b>${inr(S.enrol.reduce((a,e)=>a+e.paid,0))}</b></div>${Object.keys(F).map(x=>`<div class="stat">${F[x].n}<b>${inr(c.filter(b=>b.key.startsWith(x+"|")).reduce((a,b)=>a+b.paid,0))}</b></div>`).join("")}</div>
+  <div class="panel"><h3>Calendar</h3><p class="muted">Choose an action, then tap a free slot.</p><div class="row"><button data-act="block" class="${S.act=="block"?"pri":""}">Block or unblock</button><button data-act="walk" class="${S.act=="walk"?"pri":""}">Add walk-in</button></div>
+  <div class="chips" style="margin-top:12px">${Object.entries(F).map(([x,v])=>`<button class="chip ${x==k?"on":""}" data-afac="${x}">${v.n}</button>`).join("")}</div>
+  <div class="chips">${days.map((x,i)=>`<button class="chip ${i==S.day?"on":""}" data-day="${i}">${dl(x,i)}<small>${x.getDate()}</small></button>`).join("")}</div>
+  <div class="grid" style="margin-top:8px">${slots(k).map(m=>{const key=k+"|"+iso(d)+"|"+m,st=status(k,d,m),ok=st=="free"||(S.blocks[key]&&S.act=="block");return`<button class="slot ${st=="free"?"":st}" data-aslot="${m}" ${ok?"":"disabled"}>${tm(m)}<small>${S.blocks[key]?"Blocked":st=="free"?"Free":st=="mi"?"Booked":"Taken"}</small></button>`}).join("")}</div></div>
+  <div class="panel"><h3>Academy attendance, today</h3><p class="muted">Coaches tap a student to mark present.</p>${S.enrol.length?A.flatMap(a=>a.b.map((b,i)=>({a,b,i}))).map(({a,b,i})=>{const L=S.enrol.filter(e=>e.k==a.k&&e.bi==i);return L.length?`<p style="margin:12px 0 6px"><b style="color:var(--ink)">${a.n}</b> · ${b[0]}, ${b[1]}</p><div class="row">${L.map(e=>`<button class="${S.att[iso(new Date())+"|"+e.id]?"pri":""}" data-att="${e.id}">${e.child} · ${S.att[iso(new Date())+"|"+e.id]?"Present":"Absent"}</button>`).join("")}</div>`:""}).join(""):`<p class="muted">No students enrolled yet.</p>`}</div>
+  <div class="panel w"><h3>All bookings</h3><div class="tw">${c.length?`<table><tr><th>ID</th><th>Facility</th><th>When</th><th>Paid</th></tr>${c.map(b=>{const [x,ds]=b.key.split("|");return`<tr><td>${b.id}</td><td>${F[x].n}</td><td>${ds}, ${tm(b.start)}–${tm(b.end)}</td><td>${inr(b.paid)}</td></tr>`}).join("")}</table>`:`<p class="muted">Nothing booked yet.</p>`}</div></div></div>`;
+}
+let tick=null;
+function openEnd(){
+  const f=F[S.fac],o=ends();
+  open(`<h2 style="font-size:30px">Select end time</h2><p class="muted">Entry at ${tm(S.start)}. Pick when you finish.</p><div class="chips" style="flex-wrap:wrap;margin:12px 0">${o.map(x=>`<button class="chip" data-end="${x.e}">${tm(x.e)}<small>${x.n*f.len>=60?(x.n*f.len/60)+" hr":x.n*f.len+" min"} · ${inr(x.p)}</small></button>`).join("")}</div><button id="xe" style="width:100%">Change entry time</button>`);
+  $("#xe").onclick=()=>{close();S.start=S.end=null;render()};
+}
+const open=h=>{$("#modal").innerHTML=`<div class="sheet"><div class="box">${h}</div></div>`};
+const close=()=>{$("#modal").innerHTML="";clearInterval(tick)};
+function toast(t){const e=document.createElement("div");e.className="toast";e.setAttribute("role","status");e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),4000)}
+function release(msg){S.hold=null;close();render();if(msg)toast(msg)}
+function startHold(){
+  const k=S.fac,ds=iso(days[S.day]),x=ends().find(z=>z.e==S.end);
+  S.hold={keys:keysOf(k,ds,S.start,S.end),k,d:ds,m:S.start,e:S.end,amount:x.p,end:Date.now()+6e5};
+  S.user?pay():login();
+}
+function login(){
+  open(`<h2 style="font-size:30px">Log in with your phone</h2><p class="muted">Demo: any 10-digit number, and the OTP is 1234.</p><input id="ph" inputmode="numeric" maxlength="10" placeholder="Mobile number" aria-label="Mobile number"><div id="ow" hidden><input id="otp" inputmode="numeric" maxlength="4" placeholder="4-digit OTP" aria-label="OTP"></div><p class="err" id="e"></p><button class="pri" id="go" style="width:100%">Send OTP</button><p><button id="x" style="width:100%">Cancel</button></p>`);
+  let sent=false;$("#x").onclick=()=>release();
+  $("#go").onclick=()=>{const p=$("#ph").value.trim();
+    if(!sent){if(!/^[6-9]\d{9}$/.test(p)){$("#e").textContent="Enter a valid 10-digit Indian mobile number.";return}sent=true;$("#ow").hidden=false;$("#go").textContent="Verify and continue";$("#e").textContent="";$("#otp").focus();return}
+    if($("#otp").value!="1234"){$("#e").textContent="Wrong OTP. Use 1234 in this demo.";return}
+    S.user=p;save();pay()};
+}
+function pay(){
+  const h=S.hold,f=F[h.k];let dep=false;
+  const draw=()=>{const l=Math.max(0,h.end-Date.now()),el=$("#tm");if(el)el.textContent=Math.floor(l/6e4)+":"+String(Math.floor(l%6e4/1e3)).padStart(2,"0");if(l<=0)release("Your hold expired and the slot is free again.")};
+  const view=()=>{const due=dep?Math.round(h.amount/2):h.amount;
+   open(`<h2 style="font-size:30px">Pay to confirm</h2><div class="timer" id="tm"></div><span class="muted">Slot held for you. It is confirmed only after payment.</span>
+   <div class="panel" style="margin:14px 0"><b style="color:var(--ink)">${f.n}</b><br>${new Date(h.d+"T00:00").toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})}, ${tm(h.m)} to ${tm(h.e)}<br>Total ${inr(h.amount)}</div>
+   <div class="row"><button class="${dep?"":"pri"}" data-pm="full">Pay in full</button><button class="${dep?"pri":""}" data-pm="dep">Pay 50% deposit</button></div>
+   <p>Paying now: <b style="color:var(--ink)">${inr(due)}</b> by UPI, card or net banking (mock)</p><button class="pri" id="ok" style="width:100%">Pay ${inr(due)}</button><p><button id="fail" style="width:100%">Simulate failed payment</button></p>`);
+   draw();document.querySelectorAll("[data-pm]").forEach(b=>b.onclick=()=>{dep=b.dataset.pm=="dep";view()});
+   $("#ok").onclick=()=>{const id="AR"+Math.floor(1000+Math.random()*9000);
+     S.bookings.push({id,keys:h.keys,key:h.keys[0],start:h.m,end:h.e,amount:h.amount,paid:due,st:"confirmed",phone:S.user});save();S.hold=null;clearInterval(tick);
+     open(`<h2 style="font-size:30px">Booking confirmed</h2><p>${f.n}, ${tm(h.m)} to ${tm(h.e)} on ${h.d}.<br>Booking ID <b style="color:var(--ink)">${id}</b></p><p class="muted">A WhatsApp confirmation would go to +91 ${S.user}.</p><button class="pri" id="dn" style="width:100%">Done</button>`);
+     $("#dn").onclick=()=>{close();S.start=S.end=null;S.view="my";render()}};
+   $("#fail").onclick=()=>release("Payment failed. The slot was released, so you can try again.")};
+  clearInterval(tick);tick=setInterval(draw,1000);view();
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button");if(!t)return;const D=t.dataset;
+  if(D.go){S.view=D.go;render()}
+  else if(D.quick){const [k,m,i]=D.quick.split("|");S.fac=k;S.day=+i;S.start=+m;S.end=null;S.view="book";render();openEnd()}
+  else if(D.toast){toast(D.toast)}
+  else if(D.enrol){const [k,i]=D.enrol.split("|");enrolModal(k,+i)}
+  else if(D.att){const kk=iso(new Date())+"|"+D.att;S.att[kk]?delete S.att[kk]:S.att[kk]=1;save();render()}
+  else if(D.pick){S.fac=D.pick;S.start=S.end=null;S.view="book";render()}
+  else if(D.day){S.day=+D.day;S.start=S.end=null;render()}
+  else if(D.start){S.start=+D.start;S.end=null;render();openEnd()}
+  else if(D.end){S.end=+D.end;close();render()}
+  else if(D.hold){startHold()}
+  else if(D.act){S.act=D.act;render()}
+  else if(D.afac){S.fac=D.afac;render()}
+  else if(D.aslot){const k=S.fac||"turf",m=+D.aslot,key=k+"|"+iso(days[S.day])+"|"+m;
+    if(S.act=="block"){S.blocks[key]?delete S.blocks[key]:S.blocks[key]=1}
+    else{const p=price(k,days[S.day],m);S.bookings.push({id:"WK"+Math.floor(1000+Math.random()*9000),keys:[key],key,start:m,end:m+F[k].len,amount:p,paid:p,st:"confirmed",phone:"walkin",walk:1})}
+    save();render()}
+  else if(D.cancel){const b=S.bookings.find(x=>x.id==D.cancel),r=refund(b);b.st="cancelled";b.paid=Math.round(b.paid*(100-r)/100);save();render();toast("Cancelled. "+r+"% refund goes to your original payment method.")}
+});
+render();
+</script>
+</body>
+</html>
